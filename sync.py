@@ -60,7 +60,7 @@ for l in reversed(chain):
   for pair in groups.values():
    if len(pair)!=2:raise RuntimeError('Incomplete matchup')
    a,b=pair; ra,rb=a['roster_id'],b['roster_id']; x,ypts=a.get('points'),b.get('points');assert isinstance(x,(int,float)) and isinstance(ypts,(int,float))
-   stage='Regular' if week<=regular else ('Playoffs' if any({q.get('t1'),q.get('t2')}=={ra,rb} and q.get('r')==week-regular for q in winners) else 'Consolation')
+   stage='Regular' if week<=regular else ('Playoffs' if any({q.get('t1'),q.get('t2')}=={ra,rb} and q.get('r')==week-regular and q.get('p') in (None,1) for q in winners) else 'Consolation')
    games.append([y,week,stage,owners[ra],owners[rb],x,ypts,'HOME' if x>ypts else 'AWAY' if ypts>x else 'TIE',names[ra],names[rb]])
  if len(games)<len(oldgames):raise RuntimeError(f'{y}: refusing to reduce archived matchup count')
  # Keep original historical team names for already archived games.
