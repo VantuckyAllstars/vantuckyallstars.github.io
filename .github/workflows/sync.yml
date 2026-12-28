@@ -1,3 +1,4 @@
+
 name: Sync Sleeper archive
 on:
   workflow_dispatch:
@@ -29,7 +30,7 @@ jobs:
           if ! git diff --cached --quiet; then git commit -m 'Sync Sleeper archive'; git push; fi
       - run: |
           mkdir -p public
-          cp index.html archive.js logo.png public/
+          cp index.html archive.js Vantucky_Logo.jpg public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
