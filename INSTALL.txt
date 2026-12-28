@@ -1,0 +1,8 @@
+VANTUCKY 6.0 — INSTALLATION
+1. Unzip the package. Upload index.html, archive.js, archive.json, config.json and sync.py to the root of the existing repository. Commit together. Do not upload INSTALL.txt unless desired.
+2. Create .github/workflows/sync.yml using Add file > Create new file. Paste the contents of the workflow file. Commit. (Finder hides .github; press Command+Shift+Period to reveal it.)
+3. In Settings > Pages, change Source to GitHub Actions.
+4. Open Actions > Sync Sleeper archive > Run workflow > Run workflow. If Actions is disabled, enable it first. Check the run logs. The existing site remains the rollback reference in Git history.
+5. Verify the live site and its sync timestamp. A failed sync will not publish a new build. If push permission fails, check Settings > Actions > General and branch protection.
+6. Invite Steven via Settings > Collaborators. Do not give public visitors write access. The local proposal editor does not publish.
+Notes: API integration has not been live-tested in the build environment. GitHub may disable scheduled workflows after prolonged inactivity; check Actions periodically. Six-hour sync is approximate, not guaranteed. Owner mapping for new owners requires commissioner review. Public repository contains historical league data; review before sharing. No credentials are required. Existing 5.1 file is unchanged.
